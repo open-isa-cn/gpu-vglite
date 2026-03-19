@@ -610,6 +610,10 @@ vg_lite_error_t vg_lite_kernel(vg_lite_kernel_command_t command, void * data);
 
 vg_lite_error_t record_running_time(void);
 
+#ifdef __ZEPHYR__
+void vg_lite_set_gpu_clock_state(int enabled);
+#endif 
+
 extern uint32_t init_buffer[12];
 extern uint32_t is_init;
 extern size_t physical_address;

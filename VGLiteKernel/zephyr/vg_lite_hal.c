@@ -538,7 +538,9 @@ static int vg_lite_dev_pm_control(const struct device *dev, enum pm_device_actio
 #if CONFIG_GPU_DEV
 static struct vg_lite_dev_data vg_lite_dev_data;
 
+PM_DEVICE_DEFINE(gpu, vg_lite_dev_pm_control);
+
 DEVICE_DEFINE(gpu, CONFIG_GPU_DEV_NAME, vg_lite_dev_init,
-        vg_lite_dev_pm_control, &vg_lite_dev_data, NULL, POST_KERNEL,
+        PM_DEVICE_GET(gpu), &vg_lite_dev_data, NULL, POST_KERNEL,
         CONFIG_KERNEL_INIT_PRIORITY_DEVICE, NULL);
 #endif /* CONFIG_GPU_DEV */
